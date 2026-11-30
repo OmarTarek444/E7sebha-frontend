@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>E7sebha - Savings Goals</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <nav class="navbar">
+    <h2>E7<span>sebha</span></h2>
+    <div class="nav-links">
+      <a href="home.html">Dashboard</a>
+      <a href="transactions.html">Transactions</a>
+      <a href="goals.html">Savings Goals</a>
+    </div>
+  </nav>
+
+  <section class="content-section">
+    <h2>My Savings Goals</h2>
+    <p class="section-description">What you are saving for and how close you are</p>
+    <div id="goalsList" class="cards-container"></div>
+  </section>
+
+  <section class="content-section">
+    <h2>Add Goal</h2>
+    <form id="goalForm" class="form-card" novalidate>
+      <div class="input-group">
+        <label for="goalName">Name</label>
+        <input type="text" id="goalName" required />
+        <span class="error" id="goalNameErr"></span>
+      </div>
+
+      <div class="input-group">
+        <label for="goalTarget">Target amount</label>
+        <input type="number" id="goalTarget" required />
+        <span class="error" id="goalTargetErr"></span>
+      </div>
+
+      <button type="submit">Add Goal</button>
+      <p class="error" id="goalErr"></p>
+    </form>
+  </section>
+
+  <section class="content-section">
+    <h2>Add Money to a Goal</h2>
+    <form id="contributionForm" class="form-card" novalidate>
+      <div class="input-group">
+        <label for="contributionGoal">Goal</label>
+        <select id="contributionGoal"></select>
+      </div>
+
+      <div class="input-group">
+        <label for="contributionAmount">Amount</label>
+        <input type="number" id="contributionAmount" required />
+        <span class="error" id="contributionAmountErr"></span>
+      </div>
+
+      <button type="submit">Add Money</button>
+      <p class="error" id="contributionErr"></p>
+    </form>
+  </section>
+
+  <footer>
+    <p>&copy; 2026 E7sebha. All rights reserved.</p>
+  </footer>
+  <script src="config.js"></script>
+  <script src="goals.js"></script>
+</body>
+
+</html>

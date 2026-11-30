@@ -55,7 +55,7 @@ async function loadAccounts() {
 
     data.forEach(account => {
       const card = document.createElement("div");
-      card.className = "account-card";
+      card.className = "card";
       card.innerHTML = `
         <h3>${esc(account.name)}</h3>
         <p>Type: ${esc(account.type)}</p>
