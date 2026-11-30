@@ -4,6 +4,8 @@ const logoutBtn = document.getElementById("logoutBtn");
 const accountsList = document.getElementById("accountsList");
 const totalText = document.getElementById("totalText");
 const accountForm = document.getElementById("accountForm");
+const themeBtn = document.getElementById("themeBtn");
+let theme = "light";
 
 async function loadUser() {
   try {
@@ -20,6 +22,10 @@ async function loadUser() {
     const data = await res.json();
     welcomeText.textContent = "Welcome " + data.name;
     roleText.textContent = data.email + " (" + data.role + ")";
+    if (data.theme === "dark") {
+      theme = "dark";
+      document.body.classList.add("dark");
+    }
   } catch (err) {
     welcomeText.textContent = "Cannot connect to server";
   }
@@ -121,6 +127,27 @@ accountForm.addEventListener("submit", async (e) => {
   } catch (err) {
     console.error(err);
     balanceErr.innerText = "Could not connect to server. Is the backend running?";
+  }
+});
+
+themeBtn.addEventListener("click", async () => {
+  document.body.classList.toggle("dark");
+
+  if (theme === "light") {
+    theme = "dark";
+  } else {
+    theme = "light";
+  }
+
+  try {
+    await fetch(`${API}/api/v1/profile/preferences`, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      credentials: "include",
+      body: JSON.stringify({ theme })
+    });
+  } catch (err) {
+    console.error(err);
   }
 });
 

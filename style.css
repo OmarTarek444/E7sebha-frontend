@@ -261,3 +261,12 @@ footer {
     border-radius: 5px;
     font-size: 15px;
 }
+
+.dark {
+    background-color: #16324f;
+    color: white;
+}
+
+.dark .accounts-section h2 {
+    color: white;
+}
