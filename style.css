@@ -94,7 +94,7 @@ button:hover {
     background-color: #457b9d;
 }
 
-.accounts-container {
+.cards-container {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
     gap: 20px;
@@ -109,7 +109,7 @@ button:hover {
     grid-column: 1 / -1;
 }
 
-.account-card {
+.card {
     background-color: white;
     padding: 25px;
     border-radius: 10px;
@@ -118,22 +118,22 @@ button:hover {
     transition: transform 0.2s;
 }
 
-.account-card:hover {
+.card:hover {
     transform: translateY(-5px);
 }
 
-.account-card h3 {
+.card h3 {
     color: #16324f;
     font-size: 22px;
     margin-bottom: 15px;
 }
 
-.account-card p {
+.card p {
     color: #666;
     margin: 10px 0;
 }
 
-.account-card .balance {
+.card .balance {
     color: #e76f51;
     font-size: 22px;
     font-weight: bold;
