@@ -64,12 +64,12 @@ body {
     background-color: #e9b27f;
 }
 
-.accounts-section {
+.content-section {
     padding: 60px 8%;
     text-align: center;
 }
 
-.accounts-section h2 {
+.content-section h2 {
     color: #16324f;
     font-size: 28px;
     margin-bottom: 12px;
@@ -164,7 +164,7 @@ footer {
         padding: 20px 5%;
     }
 
-    .accounts-section {
+    .content-section {
         padding: 40px 5%;
     }
 }
@@ -249,7 +249,7 @@ footer {
     margin-bottom: 16px;
 }
 
-.accounts-section .form-card {
+.content-section .form-card {
     margin: 30px auto;
     text-align: left;
 }
@@ -267,6 +267,27 @@ footer {
     color: white;
 }
 
-.dark .accounts-section h2 {
+.dark .content-section h2 {
     color: white;
+}
+
+table {
+    width: 100%;
+    max-width: 1100px;
+    margin: 30px auto;
+    border-collapse: collapse;
+    background-color: white;
+    color: #333;
+    text-align: left;
+}
+
+th {
+    padding: 11px;
+    color: #16324f;
+    border-bottom: 1px solid #e5e5e5;
+}
+
+td {
+    padding: 11px;
+    border-bottom: 1px solid #e5e5e5;
 }
