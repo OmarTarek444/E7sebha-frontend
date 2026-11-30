@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>E7sebha - Profile</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <nav class="navbar">
+    <h2>E7<span>sebha</span></h2>
+    <div class="nav-links">
+      <a href="home.html">Dashboard</a>
+      <a href="transactions.html">Transactions</a>
+      <a href="goals.html">Savings Goals</a>
+      <a href="profile.html">Profile</a>
+    </div>
+  </nav>
+
+  <section class="content-section">
+    <h2>My Profile</h2>
+    <p class="section-description" id="emailText"></p>
+    <form id="nameForm" class="form-card" novalidate>
+      <div class="input-group">
+        <label for="profileName">Name</label>
+        <input type="text" id="profileName" required />
+        <span class="error" id="profileNameErr"></span>
+      </div>
+
+      <button type="submit">Save Name</button>
+      <p id="nameMsg"></p>
+    </form>
+  </section>
+
+  <section class="content-section">
+    <h2>Change Password</h2>
+    <form id="passwordForm" class="form-card" novalidate>
+      <div class="input-group">
+        <label for="currentPassword">Current password</label>
+        <input type="password" id="currentPassword" required />
+        <span class="error" id="currentPassErr"></span>
+      </div>
+
+      <div class="input-group">
+        <label for="newPassword">New password</label>
+        <input type="password" id="newPassword" required />
+        <span class="error" id="newPassErr"></span>
+      </div>
+
+      <button type="submit">Change Password</button>
+      <p id="passwordMsg"></p>
+    </form>
+  </section>
+
+  <footer>
+    <p>&copy; 2026 E7sebha. All rights reserved.</p>
+  </footer>
+  <script src="config.js"></script>
+  <script src="profile.js"></script>
+</body>
+
+</html>
