@@ -2,6 +2,8 @@ const welcomeText = document.getElementById("welcomeText");
 const roleText = document.getElementById("roleText");
 const logoutBtn = document.getElementById("logoutBtn");
 const accountsList = document.getElementById("accountsList");
+const totalText = document.getElementById("totalText");
+const accountForm = document.getElementById("accountForm");
 
 async function loadUser() {
   try {
@@ -61,6 +63,67 @@ async function loadAccounts() {
   }
 }
 
+async function loadTotal() {
+  try {
+    const res = await fetch(`${API}/api/v1/reports`, {
+      method: "GET",
+      credentials: "include"
+    });
+
+    if (res.status === 401) {
+      window.location.href = "login.html";
+      return;
+    }
+
+    const data = await res.json();
+    totalText.textContent = "Total spent: " + data.total_expenses + " EGP";
+  } catch (err) {
+    totalText.textContent = "";
+  }
+}
+
+accountForm.addEventListener("submit", async (e) => {
+  e.preventDefault();
+
+  const name = document.getElementById("accountName").value.trim();
+  const type = document.getElementById("accountType").value;
+  const openingBalance = Number(document.getElementById("accountBalance").value);
+
+  const nameErr = document.getElementById("accountNameErr");
+  const balanceErr = document.getElementById("accountBalanceErr");
+  let valid = true;
+
+  if (name === "") {
+    nameErr.innerText = "Name is required";
+    valid = false;
+  } else nameErr.innerText = "";
+
+  if (!valid) return;
+
+  try {
+    const res = await fetch(`${API}/api/v1/accounts`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      credentials: "include",
+      body: JSON.stringify({ name, type, opening_balance: openingBalance })
+    });
+
+    const data = await res.json().catch(() => ({}));
+
+    if (res.ok) {
+      balanceErr.innerText = "";
+      document.getElementById("accountName").value = "";
+      document.getElementById("accountBalance").value = "0";
+      loadAccounts();
+    } else {
+      balanceErr.innerText = data.error || "Could not add account";
+    }
+  } catch (err) {
+    console.error(err);
+    balanceErr.innerText = "Could not connect to server. Is the backend running?";
+  }
+});
+
 logoutBtn.addEventListener("click", async () => {
   await fetch(`${API}/api/v1/auth/logout`, { method: "POST", credentials: "include" });
   window.location.href = "login.html";
@@ -68,3 +131,4 @@ logoutBtn.addEventListener("click", async () => {
 
 loadUser();
 loadAccounts();
+loadTotal();

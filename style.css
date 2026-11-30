@@ -248,3 +248,16 @@ footer {
 .remember {
     margin-bottom: 16px;
 }
+
+.accounts-section .form-card {
+    margin: 30px auto;
+    text-align: left;
+}
+
+.input-group select {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 15px;
+}
