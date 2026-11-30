@@ -1,21 +1,69 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>E7sebha - Home</title>
   <link rel="stylesheet" href="style.css" />
 </head>
-<body>
-<div class="container">
-  <div class="form-card home-card">
-    <h2 id="welcomeText">Loading...</h2>
-    <p id="roleText" class="section-description"></p>
 
-    <button id="logoutBtn" style="display:none">Logout</button>
-  </div>
-</div>
-<script src="config.js"></script>
-<script src="home.js"></script>
+<body>
+  <nav class="navbar">
+    <h2>E7<span>sebha</span></h2>
+    <div class="nav-links">
+      <a href="home.html">Dashboard</a>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <h1 id="welcomeText">Loading...</h1>
+    <p id="roleText"></p>
+    <p id="totalText"></p>
+    <button id="logoutBtn">Logout</button>
+    <button id="themeBtn">Change theme</button>
+
+  </section>
+
+  <section class="accounts-section">
+    <h2>My Accounts</h2>
+    <p class="section-description">All your cash, bank and credit card accounts</p>
+    <div id="accountsList" class="accounts-container"></div>
+  </section>
+
+  <section class="accounts-section">
+    <h2>Add Account</h2>
+    <form id="accountForm" class="form-card" novalidate>
+      <div class="input-group">
+        <label for="accountName">Name</label>
+        <input type="text" id="accountName" required />
+        <span class="error" id="accountNameErr"></span>
+      </div>
+
+      <div class="input-group">
+        <label for="accountType">Type</label>
+        <select id="accountType">
+          <option value="cash">Cash</option>
+          <option value="bank">Bank</option>
+          <option value="credit_card">Credit card</option>
+        </select>
+      </div>
+
+      <div class="input-group">
+        <label for="accountBalance">Opening balance</label>
+        <input type="number" id="accountBalance" value="0" />
+        <span class="error" id="accountBalanceErr"></span>
+      </div>
+
+      <button type="submit">Add Account</button>
+    </form>
+  </section>
+
+  <footer>
+    <p>&copy; 2026 E7sebha. All rights reserved.</p>
+  </footer>
+  <script src="config.js"></script>
+  <script src="home.js"></script>
 </body>
+
 </html>

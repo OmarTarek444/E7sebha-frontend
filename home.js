@@ -1,6 +1,11 @@
 const welcomeText = document.getElementById("welcomeText");
 const roleText = document.getElementById("roleText");
 const logoutBtn = document.getElementById("logoutBtn");
+const accountsList = document.getElementById("accountsList");
+const totalText = document.getElementById("totalText");
+const accountForm = document.getElementById("accountForm");
+const themeBtn = document.getElementById("themeBtn");
+let theme = "light";
 
 async function loadUser() {
   try {
@@ -17,11 +22,134 @@ async function loadUser() {
     const data = await res.json();
     welcomeText.textContent = "Welcome " + data.name;
     roleText.textContent = data.email + " (" + data.role + ")";
-    logoutBtn.style.display = "inline-block";
+    if (data.theme === "dark") {
+      theme = "dark";
+      document.body.classList.add("dark");
+    }
   } catch (err) {
     welcomeText.textContent = "Cannot connect to server";
   }
 }
+
+async function loadAccounts() {
+  accountsList.innerHTML = '<p class="placeholder">Loading accounts...</p>';
+  try {
+    const res = await fetch(`${API}/api/v1/accounts`, {
+      method: "GET",
+      credentials: "include"
+    });
+
+    if (res.status === 401) {
+      window.location.href = "login.html";
+      return;
+    }
+
+    const data = await res.json();
+
+    if (!res.ok) {
+      accountsList.innerHTML = `<p class="error">${esc(data.error)}</p>`;
+      return;
+    }
+
+    accountsList.innerHTML = "";
+
+    data.forEach(account => {
+      const card = document.createElement("div");
+      card.className = "account-card";
+      card.innerHTML = `
+        <h3>${esc(account.name)}</h3>
+        <p>Type: ${esc(account.type)}</p>
+        <p>Opening balance: ${esc(account.opening_balance)} EGP</p>
+        <p class="balance">${esc(account.balance)} EGP</p>
+      `;
+      accountsList.appendChild(card);
+    });
+  } catch (err) {
+    accountsList.innerHTML = '<p class="error">Cannot connect to server</p>';
+  }
+}
+
+async function loadTotal() {
+  try {
+    const res = await fetch(`${API}/api/v1/reports`, {
+      method: "GET",
+      credentials: "include"
+    });
+
+    if (res.status === 401) {
+      window.location.href = "login.html";
+      return;
+    }
+
+    const data = await res.json();
+    totalText.textContent = "Total spent: " + data.total_expenses + " EGP";
+  } catch (err) {
+    totalText.textContent = "";
+  }
+}
+
+accountForm.addEventListener("submit", async (e) => {
+  e.preventDefault();
+
+  const name = document.getElementById("accountName").value.trim();
+  const type = document.getElementById("accountType").value;
+  const openingBalance = Number(document.getElementById("accountBalance").value);
+
+  const nameErr = document.getElementById("accountNameErr");
+  const balanceErr = document.getElementById("accountBalanceErr");
+  let valid = true;
+
+  if (name === "") {
+    nameErr.innerText = "Name is required";
+    valid = false;
+  } else nameErr.innerText = "";
+
+  if (!valid) return;
+
+  try {
+    const res = await fetch(`${API}/api/v1/accounts`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      credentials: "include",
+      body: JSON.stringify({ name, type, opening_balance: openingBalance })
+    });
+
+    const data = await res.json().catch(() => ({}));
+
+    if (res.ok) {
+      balanceErr.innerText = "";
+      document.getElementById("accountName").value = "";
+      document.getElementById("accountBalance").value = "0";
+      loadAccounts();
+    } else {
+      balanceErr.innerText = data.error || "Could not add account";
+    }
+  } catch (err) {
+    console.error(err);
+    balanceErr.innerText = "Could not connect to server. Is the backend running?";
+  }
+});
+
+themeBtn.addEventListener("click", async () => {
+  document.body.classList.toggle("dark");
+
+  if (theme === "light") {
+    theme = "dark";
+  } else {
+    theme = "light";
+  }
+
+  try {
+    await fetch(`${API}/api/v1/profile/preferences`, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      credentials: "include",
+      body: JSON.stringify({ theme })
+    });
+  } catch (err) {
+    console.error(err);
+  }
+});
 
 logoutBtn.addEventListener("click", async () => {
   await fetch(`${API}/api/v1/auth/logout`, { method: "POST", credentials: "include" });
@@ -29,3 +157,5 @@ logoutBtn.addEventListener("click", async () => {
 });
 
 loadUser();
+loadAccounts();
+loadTotal();

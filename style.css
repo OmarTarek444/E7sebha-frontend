@@ -64,12 +64,12 @@ body {
     background-color: #e9b27f;
 }
 
-.trips-section {
+.accounts-section {
     padding: 60px 8%;
     text-align: center;
 }
 
-.trips-section h2 {
+.accounts-section h2 {
     color: #16324f;
     font-size: 28px;
     margin-bottom: 12px;
@@ -94,7 +94,7 @@ button:hover {
     background-color: #457b9d;
 }
 
-.trips-container {
+.accounts-container {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
     gap: 20px;
@@ -109,7 +109,7 @@ button:hover {
     grid-column: 1 / -1;
 }
 
-.trip-card {
+.account-card {
     background-color: white;
     padding: 25px;
     border-radius: 10px;
@@ -118,22 +118,22 @@ button:hover {
     transition: transform 0.2s;
 }
 
-.trip-card:hover {
+.account-card:hover {
     transform: translateY(-5px);
 }
 
-.trip-card h3 {
+.account-card h3 {
     color: #16324f;
     font-size: 22px;
     margin-bottom: 15px;
 }
 
-.trip-card p {
+.account-card p {
     color: #666;
     margin: 10px 0;
 }
 
-.trip-card .price {
+.account-card .balance {
     color: #e76f51;
     font-size: 22px;
     font-weight: bold;
@@ -164,7 +164,7 @@ footer {
         padding: 20px 5%;
     }
 
-    .trips-section {
+    .accounts-section {
         padding: 40px 5%;
     }
 }
@@ -245,14 +245,28 @@ footer {
     gap: 20px;
 }
 
-.home-card {
-    text-align: center;
-}
-
-.home-card button {
-    margin: 8px 4px 0;
-}
-
 .remember {
     margin-bottom: 16px;
+}
+
+.accounts-section .form-card {
+    margin: 30px auto;
+    text-align: left;
+}
+
+.input-group select {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 15px;
+}
+
+.dark {
+    background-color: #16324f;
+    color: white;
+}
+
+.dark .accounts-section h2 {
+    color: white;
 }
