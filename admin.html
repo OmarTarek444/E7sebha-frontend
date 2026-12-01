@@ -43,6 +43,56 @@
     </section>
 
     <section class="content-section">
+        <h2>Seller Requests</h2>
+        <p id="sellerMsg"></p>
+        <table>
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Role</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody id="sellerList"></tbody>
+        </table>
+    </section>
+
+    <section class="content-section">
+        <h2>Payment Plans</h2>
+        <p id="plansMsg"></p>
+        <table>
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Months</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody id="plansList"></tbody>
+        </table>
+
+        <form id="planForm" class="form-card" novalidate>
+            <div class="input-group">
+                <label for="planName">Plan name</label>
+                <input type="text" id="planName" required />
+                <span class="error" id="planNameErr"></span>
+            </div>
+
+            <div class="input-group">
+                <label for="planMonths">Months</label>
+                <input type="number" id="planMonths" required />
+                <span class="error" id="planMonthsErr"></span>
+            </div>
+
+            <button type="submit">Add Plan</button>
+            <p class="error" id="planErr"></p>
+        </form>
+    </section>
+
+    <section class="content-section">
         <h2>Login Logs</h2>
         <p id="logsMsg"></p>
         <table>

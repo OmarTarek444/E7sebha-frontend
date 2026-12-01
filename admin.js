@@ -4,6 +4,11 @@ const usersMsg = document.getElementById("usersMsg");
 const logsList = document.getElementById("logsList");
 const logsMsg = document.getElementById("logsMsg");
 let myId = 0;
+const sellerList = document.getElementById("sellerList");
+const sellerMsg = document.getElementById("sellerMsg");
+const plansList = document.getElementById("plansList");
+const plansMsg = document.getElementById("plansMsg");
+const planForm = document.getElementById("planForm");
 
 async function loadMe() {
     try {
@@ -144,11 +149,167 @@ async function loadLogs() {
     }
 }
 
+function makeButton(text, url, msg, reload) {
+    const button = document.createElement("button");
+    button.textContent = text;
+    button.addEventListener("click", () => sendPut(url, msg, reload));
+    return button;
+}
+
+async function sendPut(url, msg, reload) {
+    try {
+        const res = await fetch(url, {
+            method: "PUT",
+            credentials: "include"
+        });
+
+        const data = await res.json().catch(() => ({}));
+
+        if (res.ok) {
+            reload();
+        } else {
+            msg.textContent = data.error || "Could not update";
+        }
+    } catch (err) {
+        console.error(err);
+        msg.textContent = "Cannot connect to server";
+    }
+}
+
+async function loadSellerRequests() {
+    sellerMsg.textContent = "Loading seller requests...";
+    try {
+        const res = await fetch(`${API}/api/v1/admin/seller-requests`, {
+            method: "GET",
+            credentials: "include"
+        });
+
+        const data = await res.json();
+
+        if (!res.ok) {
+            sellerMsg.textContent = data.error;
+            return;
+        }
+
+        sellerMsg.textContent = "";
+        sellerList.innerHTML = "";
+
+        data.forEach(request => {
+            const row = document.createElement("tr");
+            row.innerHTML = `
+        <td>${esc(request.name)}</td>
+        <td>${esc(request.email)}</td>
+        <td>${esc(request.role)}</td>
+        <td>${esc(request.status)}</td>
+      `;
+            sellerList.appendChild(row);
+
+            const actionCell = document.createElement("td");
+            if (request.status === "pending") {
+                actionCell.appendChild(makeButton("Approve", `${API}/api/v1/admin/seller-requests/${request.id}/approve`, sellerMsg, loadSellerRequests));
+                actionCell.appendChild(makeButton("Reject", `${API}/api/v1/admin/seller-requests/${request.id}/reject`, sellerMsg, loadSellerRequests));
+            }
+            row.appendChild(actionCell);
+        });
+    } catch (err) {
+        sellerMsg.textContent = "Cannot connect to server";
+    }
+}
+
+async function loadPlans() {
+    plansMsg.textContent = "Loading plans...";
+    try {
+        const res = await fetch(`${API}/api/v1/admin/payment-plans`, {
+            method: "GET",
+            credentials: "include"
+        });
+
+        const data = await res.json();
+
+        if (!res.ok) {
+            plansMsg.textContent = data.error;
+            return;
+        }
+
+        plansMsg.textContent = "";
+        plansList.innerHTML = "";
+
+        data.forEach(plan => {
+            const row = document.createElement("tr");
+            row.innerHTML = `
+        <td>${esc(plan.name)}</td>
+        <td>${esc(plan.months)}</td>
+        <td>${esc(plan.status)}</td>
+      `;
+            plansList.appendChild(row);
+
+            const actionCell = document.createElement("td");
+            if (plan.status === "active") {
+                actionCell.appendChild(makeButton("Deactivate", `${API}/api/v1/admin/payment-plans/${plan.id}/deactivate`, plansMsg, loadPlans));
+            } else {
+                actionCell.appendChild(makeButton("Activate", `${API}/api/v1/admin/payment-plans/${plan.id}/activate`, plansMsg, loadPlans));
+            }
+            row.appendChild(actionCell);
+        });
+    } catch (err) {
+        plansMsg.textContent = "Cannot connect to server";
+    }
+}
+
+planForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    const name = document.getElementById("planName").value.trim();
+    const months = Number(document.getElementById("planMonths").value);
+
+    const nameErr = document.getElementById("planNameErr");
+    const monthsErr = document.getElementById("planMonthsErr");
+    const planErr = document.getElementById("planErr");
+    let valid = true;
+
+    if (name === "") {
+        nameErr.innerText = "Name is required";
+        valid = false;
+    } else nameErr.innerText = "";
+
+    if (months < 1 || months > 120) {
+        monthsErr.innerText = "Months must be from 1 to 120";
+        valid = false;
+    } else monthsErr.innerText = "";
+
+    if (!valid) return;
+
+    try {
+        const res = await fetch(`${API}/api/v1/admin/payment-plans`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            credentials: "include",
+            body: JSON.stringify({ name, months })
+        });
+
+        const data = await res.json().catch(() => ({}));
+
+        if (res.ok) {
+            planErr.innerText = "";
+            document.getElementById("planName").value = "";
+            document.getElementById("planMonths").value = "";
+            loadPlans();
+        } else {
+            planErr.innerText = data.error || "Could not add plan";
+        }
+    } catch (err) {
+        console.error(err);
+        planErr.innerText = "Could not connect to server. Is the backend running?";
+    }
+});
+
 async function loadPage() {
     await loadMe();
     loadStats();
     loadUsers();
     loadLogs();
+    loadSellerRequests();
+    loadPlans();
 }
 
 loadPage();
