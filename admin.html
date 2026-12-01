@@ -93,6 +93,40 @@
     </section>
 
     <section class="content-section">
+        <h2>Default Categories</h2>
+        <p id="categoriesMsg"></p>
+        <table>
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Type</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody id="categoriesList"></tbody>
+        </table>
+
+        <form id="categoryForm" class="form-card" novalidate>
+            <div class="input-group">
+                <label for="categoryName">Category name</label>
+                <input type="text" id="categoryName" required />
+                <span class="error" id="categoryNameErr"></span>
+            </div>
+
+            <div class="input-group">
+                <label for="categoryType">Type</label>
+                <select id="categoryType">
+                    <option value="expense">Expense</option>
+                    <option value="income">Income</option>
+                </select>
+            </div>
+
+            <button type="submit">Add Category</button>
+            <p class="error" id="categoryErr"></p>
+        </form>
+    </section>
+
+    <section class="content-section">
         <h2>Login Logs</h2>
         <p id="logsMsg"></p>
         <table>

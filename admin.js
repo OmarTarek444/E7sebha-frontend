@@ -9,6 +9,9 @@ const sellerMsg = document.getElementById("sellerMsg");
 const plansList = document.getElementById("plansList");
 const plansMsg = document.getElementById("plansMsg");
 const planForm = document.getElementById("planForm");
+const categoriesList = document.getElementById("categoriesList");
+const categoriesMsg = document.getElementById("categoriesMsg");
+const categoryForm = document.getElementById("categoryForm");
 
 async function loadMe() {
     try {
@@ -303,6 +306,97 @@ planForm.addEventListener("submit", async (e) => {
     }
 });
 
+async function loadCategories() {
+    categoriesMsg.textContent = "Loading categories...";
+    try {
+        const res = await fetch(`${API}/api/v1/categories`, {
+            method: "GET",
+            credentials: "include"
+        });
+
+        const data = await res.json();
+        categoriesMsg.textContent = "";
+        categoriesList.innerHTML = "";
+
+        data.forEach(category => {
+            if (category.user_id === null) {
+                const row = document.createElement("tr");
+                row.innerHTML = `
+          <td>${esc(category.name)}</td>
+          <td>${esc(category.type)}</td>
+        `;
+                categoriesList.appendChild(row);
+
+                const actionCell = document.createElement("td");
+                const deleteBtn = document.createElement("button");
+                deleteBtn.textContent = "Delete";
+                deleteBtn.addEventListener("click", () => deleteCategory(category.id));
+                actionCell.appendChild(deleteBtn);
+                row.appendChild(actionCell);
+            }
+        });
+    } catch (err) {
+        categoriesMsg.textContent = "Cannot connect to server";
+    }
+}
+
+async function deleteCategory(id) {
+    try {
+        const res = await fetch(`${API}/api/v1/admin/categories/${id}`, {
+            method: "DELETE",
+            credentials: "include"
+        });
+
+        const data = await res.json().catch(() => ({}));
+
+        if (res.ok) {
+            loadCategories();
+        } else {
+            categoriesMsg.textContent = data.error || "Could not delete category";
+        }
+    } catch (err) {
+        console.error(err);
+        categoriesMsg.textContent = "Cannot connect to server";
+    }
+}
+
+categoryForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    const name = document.getElementById("categoryName").value.trim();
+    const type = document.getElementById("categoryType").value;
+
+    const nameErr = document.getElementById("categoryNameErr");
+    const categoryErr = document.getElementById("categoryErr");
+
+    if (name === "") {
+        nameErr.innerText = "Name is required";
+        return;
+    } else nameErr.innerText = "";
+
+    try {
+        const res = await fetch(`${API}/api/v1/admin/categories`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            credentials: "include",
+            body: JSON.stringify({ name, type })
+        });
+
+        const data = await res.json().catch(() => ({}));
+
+        if (res.ok) {
+            categoryErr.innerText = "";
+            document.getElementById("categoryName").value = "";
+            loadCategories();
+        } else {
+            categoryErr.innerText = data.error || "Could not add category";
+        }
+    } catch (err) {
+        console.error(err);
+        categoryErr.innerText = "Could not connect to server. Is the backend running?";
+    }
+});
+
 async function loadPage() {
     await loadMe();
     loadStats();
@@ -310,6 +404,7 @@ async function loadPage() {
     loadLogs();
     loadSellerRequests();
     loadPlans();
+    loadCategories();
 }
 
 loadPage();
