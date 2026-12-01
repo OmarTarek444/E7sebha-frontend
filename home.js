@@ -51,7 +51,11 @@ async function loadAccounts() {
     const data = await res.json();
 
     if (!res.ok) {
-      accountsList.innerHTML = `<p class="error">${esc(data.error)}</p>`;
+      throw new Error(data.error || "Failed to load");
+    }
+
+    if (data.length === 0) {
+      accountsList.innerHTML = '<p class="placeholder">No accounts yet.</p>';
       return;
     }
 
@@ -68,8 +72,9 @@ async function loadAccounts() {
       `;
       accountsList.appendChild(card);
     });
-  } catch (err) {
-    accountsList.innerHTML = '<p class="error">Cannot connect to server</p>';
+  } catch (error) {
+    const msg = error instanceof TypeError ? "Cannot connect to server. Is the backend running?" : error.message;
+    accountsList.innerHTML = `<p class="error">${esc(msg)}</p>`;
   }
 }
 

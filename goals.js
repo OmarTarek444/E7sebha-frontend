@@ -40,12 +40,16 @@ async function loadGoals() {
     const data = await res.json();
 
     if (!res.ok) {
-      goalsList.innerHTML = `<p class="error">${esc(data.error)}</p>`;
-      return;
+      throw new Error(data.error || "Failed to load");
     }
 
     goalsList.innerHTML = "";
     goalSelect.innerHTML = "";
+
+    if (data.length === 0) {
+      goalsList.innerHTML = '<p class="placeholder">No savings goals yet.</p>';
+      return;
+    }
 
     data.forEach(goal => {
       let status = esc(goal.remaining) + " EGP left";
@@ -68,8 +72,9 @@ async function loadGoals() {
       option.textContent = goal.name;
       goalSelect.appendChild(option);
     });
-  } catch (err) {
-    goalsList.innerHTML = '<p class="error">Cannot connect to server</p>';
+  } catch (error) {
+    const msg = error instanceof TypeError ? "Cannot connect to server. Is the backend running?" : error.message;
+    goalsList.innerHTML = `<p class="error">${esc(msg)}</p>`;
   }
 }
 

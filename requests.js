@@ -48,8 +48,7 @@ async function loadRequests() {
         const data = await res.json();
 
         if (!res.ok) {
-            requestsMsg.textContent = data.error;
-            return;
+            throw new Error(data.error || "Failed to load");
         }
 
         requestsMsg.textContent = "";
@@ -57,6 +56,10 @@ async function loadRequests() {
         oweText.textContent = "I owe: " + data.i_owe + " EGP";
         requestsList.innerHTML = "";
         paySelect.innerHTML = "";
+        if (data.requests.length === 0) {
+            requestsMsg.textContent = "No money requests yet.";
+            return;
+        }
 
         data.requests.forEach(request => {
             const row = document.createElement("tr");
@@ -86,8 +89,9 @@ async function loadRequests() {
                 paySelect.appendChild(option);
             }
         });
-    } catch (err) {
-        requestsMsg.textContent = "Cannot connect to server";
+    } catch (error) {
+        const msg = error instanceof TypeError ? "Cannot connect to server. Is the backend running?" : error.message;
+        requestsMsg.textContent = msg;
     }
 }
 

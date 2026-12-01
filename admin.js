@@ -45,13 +45,13 @@ async function loadStats() {
         const data = await res.json();
 
         if (!res.ok) {
-            statsText.textContent = data.error;
-            return;
+            throw new Error(data.error || "Failed to load");
         }
 
         statsText.textContent = "Users: " + data.users + " | Accounts: " + data.accounts + " | Transactions: " + data.transactions;
-    } catch (err) {
-        statsText.textContent = "Cannot connect to server";
+    } catch (error) {
+        const msg = error instanceof TypeError ? "Cannot connect to server. Is the backend running?" : error.message;
+        statsText.textContent = msg;
     }
 }
 
@@ -66,8 +66,7 @@ async function loadUsers() {
         const data = await res.json();
 
         if (!res.ok) {
-            usersMsg.textContent = data.error;
-            return;
+            throw new Error(data.error || "Failed to load");
         }
 
         usersMsg.textContent = "";
@@ -92,8 +91,9 @@ async function loadUsers() {
             }
             row.appendChild(actionCell);
         });
-    } catch (err) {
-        usersMsg.textContent = "Cannot connect to server";
+    } catch (error) {
+        const msg = error instanceof TypeError ? "Cannot connect to server. Is the backend running?" : error.message;
+        usersMsg.textContent = msg;
     }
 }
 
@@ -129,8 +129,7 @@ async function loadLogs() {
         const data = await res.json();
 
         if (!res.ok) {
-            logsMsg.textContent = data.error;
-            return;
+            throw new Error(data.error || "Failed to load");
         }
 
         logsMsg.textContent = "";
@@ -147,8 +146,9 @@ async function loadLogs() {
       `;
             logsList.appendChild(row);
         });
-    } catch (err) {
-        logsMsg.textContent = "Cannot connect to server";
+    } catch (error) {
+        const msg = error instanceof TypeError ? "Cannot connect to server. Is the backend running?" : error.message;
+        logsMsg.textContent = msg;
     }
 }
 
@@ -190,12 +190,15 @@ async function loadSellerRequests() {
         const data = await res.json();
 
         if (!res.ok) {
-            sellerMsg.textContent = data.error;
-            return;
+            throw new Error(data.error || "Failed to load");
         }
 
         sellerMsg.textContent = "";
         sellerList.innerHTML = "";
+        if (data.length === 0) {
+            sellerMsg.textContent = "No seller requests yet.";
+            return;
+        }
 
         data.forEach(request => {
             const row = document.createElement("tr");
@@ -214,8 +217,9 @@ async function loadSellerRequests() {
             }
             row.appendChild(actionCell);
         });
-    } catch (err) {
-        sellerMsg.textContent = "Cannot connect to server";
+    } catch (error) {
+        const msg = error instanceof TypeError ? "Cannot connect to server. Is the backend running?" : error.message;
+        sellerMsg.textContent = msg;
     }
 }
 
@@ -230,12 +234,15 @@ async function loadPlans() {
         const data = await res.json();
 
         if (!res.ok) {
-            plansMsg.textContent = data.error;
-            return;
+            throw new Error(data.error || "Failed to load");
         }
 
         plansMsg.textContent = "";
         plansList.innerHTML = "";
+        if (data.length === 0) {
+            plansMsg.textContent = "No payment plans yet.";
+            return;
+        }
 
         data.forEach(plan => {
             const row = document.createElement("tr");
@@ -254,8 +261,9 @@ async function loadPlans() {
             }
             row.appendChild(actionCell);
         });
-    } catch (err) {
-        plansMsg.textContent = "Cannot connect to server";
+    } catch (error) {
+        const msg = error instanceof TypeError ? "Cannot connect to server. Is the backend running?" : error.message;
+        plansMsg.textContent = msg;
     }
 }
 
@@ -335,8 +343,9 @@ async function loadCategories() {
                 row.appendChild(actionCell);
             }
         });
-    } catch (err) {
-        categoriesMsg.textContent = "Cannot connect to server";
+    } catch (error) {
+        const msg = error instanceof TypeError ? "Cannot connect to server. Is the backend running?" : error.message;
+        categoriesMsg.textContent = msg;
     }
 }
 
