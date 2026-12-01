@@ -2,52 +2,95 @@
 <html lang="en">
 
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>E7sebha - Money Requests</title>
-  <link rel="stylesheet" href="style.css" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>E7sebha - Money Requests</title>
+    <link rel="stylesheet" href="style.css" />
 </head>
 
 <body>
-  <nav class="navbar">
-    <h2>E7<span>sebha</span></h2>
-    <div class="nav-links">
-      <a href="home.html">Dashboard</a>
-      <a href="transactions.html">Transactions</a>
-      <a href="goals.html">Savings Goals</a>
-      <a href="requests.html">Money Requests</a>
-      <a href="profile.html">Profile</a>
-    </div>
-  </nav>
+    <nav class="navbar">
+        <h2>E7<span>sebha</span></h2>
+        <div class="nav-links">
+            <a href="home.html">Dashboard</a>
+            <a href="transactions.html">Transactions</a>
+            <a href="goals.html">Savings Goals</a>
+            <a href="requests.html">Money Requests</a>
+            <a href="profile.html">Profile</a>
+        </div>
+    </nav>
 
-  <section class="content-section">
-    <h2>Money Requests</h2>
-    <p class="section-description">Money your friends owe you and money you owe them</p>
-    <p id="owedText"></p>
-    <p id="oweText"></p>
-    <p id="requestsMsg"></p>
-    <table>
-      <thead>
-        <tr>
-          <th>From</th>
-          <th>To</th>
-          <th>Reason</th>
-          <th>Amount</th>
-          <th>Remaining</th>
-          <th>Due</th>
-          <th>Status</th>
-          <th>Action</th>
-        </tr>
-      </thead>
-      <tbody id="requestsList"></tbody>
-    </table>
-  </section>
+    <section class="content-section">
+        <h2>Money Requests</h2>
+        <p class="section-description">Money your friends owe you and money you owe them</p>
+        <p id="owedText"></p>
+        <p id="oweText"></p>
+        <p id="requestsMsg"></p>
+        <table>
+            <thead>
+                <tr>
+                    <th>From</th>
+                    <th>To</th>
+                    <th>Reason</th>
+                    <th>Amount</th>
+                    <th>Remaining</th>
+                    <th>Due</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody id="requestsList"></tbody>
+        </table>
+    </section>
 
-  <footer>
-    <p>&copy; 2026 E7sebha. All rights reserved.</p>
-  </footer>
-  <script src="config.js"></script>
-  <script src="requests.js"></script>
+    <section class="content-section">
+        <h2>Send a Request</h2>
+        <form id="requestForm" class="form-card" novalidate>
+            <div class="input-group">
+                <label for="requestEmail">Friend's email</label>
+                <input type="email" id="requestEmail" required />
+                <span class="error" id="requestEmailErr"></span>
+            </div>
+
+            <div class="input-group">
+                <label for="requestAmount">Amount</label>
+                <input type="number" id="requestAmount" required />
+                <span class="error" id="requestAmountErr"></span>
+            </div>
+
+            <div class="input-group">
+                <label for="requestReason">Reason</label>
+                <input type="text" id="requestReason" required />
+                <span class="error" id="requestReasonErr"></span>
+            </div>
+
+            <div class="input-group">
+                <label for="requestAccount">Money goes to</label>
+                <select id="requestAccount"></select>
+            </div>
+
+            <div class="input-group">
+                <label for="requestCategory">Category</label>
+                <select id="requestCategory">
+                    <option value="">No category</option>
+                </select>
+            </div>
+
+            <div class="input-group">
+                <label for="requestDue">Due date (optional)</label>
+                <input type="date" id="requestDue" />
+            </div>
+
+            <button type="submit">Send Request</button>
+            <p class="error" id="requestErr"></p>
+        </form>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 E7sebha. All rights reserved.</p>
+    </footer>
+    <script src="config.js"></script>
+    <script src="requests.js"></script>
 </body>
 
 </html>
