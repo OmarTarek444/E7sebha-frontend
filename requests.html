@@ -86,6 +86,36 @@
         </form>
     </section>
 
+    <section class="content-section">
+        <h2>Pay a Request</h2>
+        <form id="payForm" class="form-card" novalidate>
+            <div class="input-group">
+                <label for="payRequest">Request</label>
+                <select id="payRequest"></select>
+            </div>
+
+            <div class="input-group">
+                <label for="payAmount">Amount</label>
+                <input type="number" id="payAmount" required />
+                <span class="error" id="payAmountErr"></span>
+            </div>
+
+            <div class="input-group">
+                <label for="payAccount">Pay from</label>
+                <select id="payAccount"></select>
+            </div>
+
+            <div class="input-group">
+                <label for="payDate">Date</label>
+                <input type="date" id="payDate" required />
+                <span class="error" id="payDateErr"></span>
+            </div>
+
+            <button type="submit">Pay</button>
+            <p class="error" id="payErr"></p>
+        </form>
+    </section>
+
     <footer>
         <p>&copy; 2026 E7sebha. All rights reserved.</p>
     </footer>

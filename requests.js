@@ -6,6 +6,9 @@ let myId = 0;
 const requestForm = document.getElementById("requestForm");
 const requestAccountSelect = document.getElementById("requestAccount");
 const requestCategorySelect = document.getElementById("requestCategory");
+const payForm = document.getElementById("payForm");
+const paySelect = document.getElementById("payRequest");
+const payAccountSelect = document.getElementById("payAccount");
 
 async function loadMe() {
     try {
@@ -53,6 +56,7 @@ async function loadRequests() {
         owedText.textContent = "Owed to me: " + data.owed_to_me + " EGP";
         oweText.textContent = "I owe: " + data.i_owe + " EGP";
         requestsList.innerHTML = "";
+        paySelect.innerHTML = "";
 
         data.requests.forEach(request => {
             const row = document.createElement("tr");
@@ -75,6 +79,12 @@ async function loadRequests() {
                 actionCell.appendChild(makeButton("Cancel", request.id, "cancel"));
             }
             row.appendChild(actionCell);
+            if (request.status === "accepted" && request.to_user_id === myId) {
+                const option = document.createElement("option");
+                option.value = request.id;
+                option.textContent = request.from_name + " - " + request.reason + " (" + request.remaining + " EGP left)";
+                paySelect.appendChild(option);
+            }
         });
     } catch (err) {
         requestsMsg.textContent = "Cannot connect to server";
@@ -122,6 +132,10 @@ async function loadAccountOptions() {
             option.value = account.id;
             option.textContent = account.name;
             requestAccountSelect.appendChild(option);
+            const payOption = document.createElement("option");
+            payOption.value = account.id;
+            payOption.textContent = account.name;
+            payAccountSelect.appendChild(payOption);
         });
     } catch (err) {
         console.error(err);
@@ -224,6 +238,60 @@ requestForm.addEventListener("submit", async (e) => {
         requestErr.innerText = "Could not connect to server. Is the backend running?";
     }
 });
+
+payForm.addEventListener("submit", async (e) => {
+  e.preventDefault();
+
+  const requestId = paySelect.value;
+  const amount = Number(document.getElementById("payAmount").value);
+  const accountId = Number(payAccountSelect.value);
+  const paymentDate = document.getElementById("payDate").value;
+
+  const amountErr = document.getElementById("payAmountErr");
+  const dateErr = document.getElementById("payDateErr");
+  const payErr = document.getElementById("payErr");
+  let valid = true;
+
+  if (requestId === "") {
+    payErr.innerText = "You have nothing to pay";
+    valid = false;
+  } else payErr.innerText = "";
+
+  if (amount <= 0) {
+    amountErr.innerText = "Amount must be more than 0";
+    valid = false;
+  } else amountErr.innerText = "";
+
+  if (paymentDate === "") {
+    dateErr.innerText = "Date is required";
+    valid = false;
+  } else dateErr.innerText = "";
+
+  if (!valid) return;
+
+  try {
+    const res = await fetch(`${API}/api/v1/money-requests/${requestId}/payments`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      credentials: "include",
+      body: JSON.stringify({ amount, account_id: accountId, payment_date: paymentDate })
+    });
+
+    const data = await res.json().catch(() => ({}));
+
+    if (res.ok) {
+      payErr.innerText = "";
+      document.getElementById("payAmount").value = "";
+      loadRequests();
+    } else {
+      payErr.innerText = data.error || "Could not pay";
+    }
+  } catch (err) {
+    console.error(err);
+    payErr.innerText = "Could not connect to server. Is the backend running?";
+  }
+});
+
 
 async function loadPage() {
     await loadMe();
