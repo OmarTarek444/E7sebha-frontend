@@ -6,6 +6,7 @@ const totalText = document.getElementById("totalText");
 const accountForm = document.getElementById("accountForm");
 const themeBtn = document.getElementById("themeBtn");
 let theme = "light";
+const adminLink = document.getElementById("adminLink");
 
 async function loadUser() {
   try {
@@ -22,6 +23,9 @@ async function loadUser() {
     const data = await res.json();
     welcomeText.textContent = "Welcome " + data.name;
     roleText.textContent = data.email + " (" + data.role + ")";
+    if (data.role === "admin") {
+      adminLink.style.display = "inline-block";
+    }
     if (data.theme === "dark") {
       theme = "dark";
       document.body.classList.add("dark");
