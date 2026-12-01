@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>E7sebha - Admin</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <nav class="navbar">
+        <h2>E7<span>sebha</span></h2>
+        <div class="nav-links">
+            <a href="home.html">Dashboard</a>
+            <a href="transactions.html">Transactions</a>
+            <a href="goals.html">Savings Goals</a>
+            <a href="requests.html">Money Requests</a>
+            <a href="profile.html">Profile</a>
+        </div>
+    </nav>
+
+    <section class="content-section">
+        <h2>Admin Panel</h2>
+        <p class="section-description" id="statsText"></p>
+    </section>
+
+    <section class="content-section">
+        <h2>Users</h2>
+        <p id="usersMsg"></p>
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Role</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody id="usersList"></tbody>
+        </table>
+    </section>
+
+    <section class="content-section">
+        <h2>Login Logs</h2>
+        <p id="logsMsg"></p>
+        <table>
+            <thead>
+                <tr>
+                    <th>Time</th>
+                    <th>Email</th>
+                    <th>Event</th>
+                    <th>Status</th>
+                    <th>IP</th>
+                </tr>
+            </thead>
+            <tbody id="logsList"></tbody>
+        </table>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 E7sebha. All rights reserved.</p>
+    </footer>
+    <script src="config.js"></script>
+    <script src="admin.js"></script>
+</body>
+
+</html>
