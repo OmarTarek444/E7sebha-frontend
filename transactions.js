@@ -164,12 +164,15 @@ async function loadTransactions() {
         const data = await res.json();
 
         if (!res.ok) {
-            transactionsMsg.textContent = data.error;
-            return;
+            throw new Error(data.error || "Failed to load");
         }
 
         transactionsMsg.textContent = "";
         transactionsList.innerHTML = "";
+        if (data.length === 0) {
+            transactionsMsg.textContent = "No transactions yet.";
+            return;
+        }
         data.forEach(transaction => {
             const row = document.createElement("tr");
             row.innerHTML = `
@@ -186,8 +189,9 @@ async function loadTransactions() {
             deleteCell.appendChild(deleteBtn);
             row.appendChild(deleteCell);
         });
-    } catch (err) {
-        transactionsMsg.textContent = "Cannot connect to server";
+    } catch (error) {
+        const msg = error instanceof TypeError ? "Cannot connect to server. Is the backend running?" : error.message;
+        transactionsMsg.textContent = msg;
     }
 }
 
