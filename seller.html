@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>E7sebha - Sell</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <nav class="navbar">
+        <h2>E7<span>sebha</span></h2>
+        <div class="nav-links">
+            <a href="home.html">Dashboard</a>
+            <a href="transactions.html">Transactions</a>
+            <a href="goals.html">Savings Goals</a>
+            <a href="requests.html">Money Requests</a>
+            <a href="marketplace.html">Marketplace</a>
+            <a href="profile.html">Profile</a>
+        </div>
+    </nav>
+
+    <section class="content-section" id="requestSection" style="display:none">
+        <h2>Become a Seller</h2>
+        <p class="section-description">Ask an admin to let you sell items on the marketplace</p>
+        <button id="requestBtn">Send Seller Request</button>
+        <p id="requestMsg"></p>
+        <p class="error" id="requestErr"></p>
+    </section>
+
+    <section class="content-section" id="postSection" style="display:none">
+        <h2>Post an Item</h2>
+        <form id="listingForm" class="form-card" novalidate>
+            <div class="input-group">
+                <label for="listingTitle">Title</label>
+                <input type="text" id="listingTitle" required />
+                <span class="error" id="titleErr"></span>
+            </div>
+
+            <div class="input-group">
+                <label for="listingDescription">Description</label>
+                <input type="text" id="listingDescription" />
+            </div>
+
+            <div class="input-group">
+                <label for="listingPrice">Price</label>
+                <input type="number" id="listingPrice" required />
+                <span class="error" id="priceErr"></span>
+            </div>
+
+            <div class="input-group">
+                <label for="listingAccount">Money goes to</label>
+                <select id="listingAccount"></select>
+            </div>
+
+            <div class="input-group">
+                <label for="listingPlan1">Payment plan</label>
+                <select id="listingPlan1"></select>
+            </div>
+
+            <div class="input-group">
+                <label for="listingPlan2">Second plan (optional)</label>
+                <select id="listingPlan2">
+                    <option value="">No second plan</option>
+                </select>
+            </div>
+
+            <button type="submit">Post Item</button>
+            <p id="listingMsg"></p>
+            <p class="error" id="listingErr"></p>
+        </form>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 E7sebha. All rights reserved.</p>
+    </footer>
+    <script src="config.js"></script>
+    <script src="seller.js"></script>
+</body>
+
+</html>
