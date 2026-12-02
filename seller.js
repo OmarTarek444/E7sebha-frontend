@@ -6,6 +6,12 @@ const listingForm = document.getElementById("listingForm");
 const accountSelect = document.getElementById("listingAccount");
 const planSelect1 = document.getElementById("listingPlan1");
 const planSelect2 = document.getElementById("listingPlan2");
+const listingsSection = document.getElementById("listingsSection");
+const salesSection = document.getElementById("salesSection");
+const myListingsList = document.getElementById("myListingsList");
+const myListingsMsg = document.getElementById("myListingsMsg");
+const salesList = document.getElementById("salesList");
+const salesMsg = document.getElementById("salesMsg");
 let myRole = "";
 
 async function loadMe() {
@@ -173,6 +179,7 @@ listingForm.addEventListener("submit", async (e) => {
             document.getElementById("listingTitle").value = "";
             document.getElementById("listingDescription").value = "";
             document.getElementById("listingPrice").value = "";
+            loadMyListings();
         } else {
             listingErr.innerText = data.error || "Could not post item";
         }
@@ -192,6 +199,117 @@ async function loadPage() {
         postSection.style.display = "block";
         loadAccountOptions();
         loadPlanOptions();
+        listingsSection.style.display = "block";
+        salesSection.style.display = "block";
+        loadMyListings();
+        loadSales();
+    }
+}
+
+async function loadMyListings() {
+    myListingsMsg.textContent = "Loading your items...";
+    try {
+        const res = await fetch(`${API}/api/v1/listings/mine`, {
+            method: "GET",
+            credentials: "include"
+        });
+
+        const data = await res.json();
+
+        if (!res.ok) {
+            throw new Error(data.error || "Failed to load");
+        }
+
+        myListingsMsg.textContent = "";
+        myListingsList.innerHTML = "";
+
+        if (data.length === 0) {
+            myListingsMsg.textContent = "You have not posted any items yet.";
+            return;
+        }
+
+        data.forEach(listing => {
+            const row = document.createElement("tr");
+            row.innerHTML = `
+        <td>${esc(listing.title)}</td>
+        <td>${esc(listing.price)} EGP</td>
+        <td>${esc(listing.status)}</td>
+      `;
+            myListingsList.appendChild(row);
+
+            const actionCell = document.createElement("td");
+            if (listing.status !== "sold") {
+                const deleteBtn = document.createElement("button");
+                deleteBtn.textContent = "Delete";
+                deleteBtn.addEventListener("click", () => deleteListing(listing.id));
+                actionCell.appendChild(deleteBtn);
+            }
+            row.appendChild(actionCell);
+        });
+    } catch (error) {
+        const msg = error instanceof TypeError ? "Cannot connect to server. Is the backend running?" : error.message;
+        myListingsMsg.textContent = msg;
+    }
+}
+
+async function deleteListing(id) {
+    try {
+        const res = await fetch(`${API}/api/v1/listings/${id}`, {
+            method: "DELETE",
+            credentials: "include"
+        });
+
+        const data = await res.json().catch(() => ({}));
+
+        if (res.ok) {
+            loadMyListings();
+        } else {
+            myListingsMsg.textContent = data.error || "Could not delete item";
+        }
+    } catch (err) {
+        console.error(err);
+        myListingsMsg.textContent = "Cannot connect to server";
+    }
+}
+
+async function loadSales() {
+    salesMsg.textContent = "Loading sales...";
+    try {
+        const res = await fetch(`${API}/api/v1/purchases/sales`, {
+            method: "GET",
+            credentials: "include"
+        });
+
+        const data = await res.json();
+
+        if (!res.ok) {
+            throw new Error(data.error || "Failed to load");
+        }
+
+        salesMsg.textContent = "";
+        salesList.innerHTML = "";
+
+        if (data.length === 0) {
+            salesMsg.textContent = "No sales yet.";
+            return;
+        }
+
+        data.forEach(sale => {
+            const row = document.createElement("tr");
+            row.innerHTML = `
+        <td>${esc(sale.title)}</td>
+        <td>${esc(sale.buyer_name)}</td>
+        <td>${esc(sale.plan_name)}</td>
+        <td>${esc(sale.paid)} EGP</td>
+        <td>${esc(sale.remaining)} EGP</td>
+        <td>${esc(sale.payments_left)}</td>
+        <td>${esc(sale.status)}</td>
+      `;
+            salesList.appendChild(row);
+        });
+    } catch (error) {
+        const msg = error instanceof TypeError ? "Cannot connect to server. Is the backend running?" : error.message;
+        salesMsg.textContent = msg;
     }
 }
 
