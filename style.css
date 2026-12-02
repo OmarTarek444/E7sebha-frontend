@@ -6,8 +6,12 @@
 
 body {
     font-family: Arial, sans-serif;
-    background-color: #f5f7fa;
+    background-color: #f7f5ef;
+    background-image: repeating-linear-gradient(45deg, rgba(233, 196, 106, 0.12) 0px, rgba(233, 196, 106, 0.12) 2px, transparent 2px, transparent 26px);
     color: #333;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
 }
 
 .navbar {
@@ -15,12 +19,12 @@ body {
     justify-content: space-between;
     align-items: center;
     padding: 20px 8%;
-    background-color: #16324f;
+    background-color: #1a1a1a;
     color: white;
 }
 
 .navbar h2 span {
-    color: #f4a261;
+    color: #e9c46a;
 }
 
 .navbar a {
@@ -30,11 +34,11 @@ body {
 }
 
 .navbar a:hover {
-    color: #f4a261;
+    color: #e9c46a;
 }
 
 .hero {
-    background: linear-gradient(135deg, #16324f, #457b9d);
+    background: linear-gradient(135deg, #1a1a1a, #3a3a3a);
     color: white;
     text-align: center;
     padding: 90px 20px;
@@ -52,8 +56,8 @@ body {
 
 .hero-btn {
     display: inline-block;
-    background-color: #f4a261;
-    color: #16324f;
+    background-color: #e9c46a;
+    color: #1a1a1a;
     padding: 12px 25px;
     border-radius: 5px;
     text-decoration: none;
@@ -61,7 +65,7 @@ body {
 }
 
 .hero-btn:hover {
-    background-color: #e9b27f;
+    background-color: #f0d48a;
 }
 
 .content-section {
@@ -70,7 +74,7 @@ body {
 }
 
 .content-section h2 {
-    color: #16324f;
+    color: #1a1a1a;
     font-size: 28px;
     margin-bottom: 12px;
 }
@@ -81,7 +85,7 @@ body {
 }
 
 button {
-    background-color: #16324f;
+    background-color: #1a1a1a;
     color: white;
     padding: 13px 25px;
     border: none;
@@ -92,7 +96,7 @@ button {
 }
 
 button:hover {
-    background-color: #457b9d;
+    background-color: #3a3a3a;
     transform: scale(1.05);
 }
 
@@ -116,6 +120,7 @@ button:hover {
     padding: 25px;
     border-radius: 10px;
     border: 1px solid #e5e5e5;
+    border-top: 4px solid #e9c46a;
     box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
     transition: transform 0.2s;
 }
@@ -125,7 +130,7 @@ button:hover {
 }
 
 .card h3 {
-    color: #16324f;
+    color: #1a1a1a;
     font-size: 22px;
     margin-bottom: 15px;
 }
@@ -136,7 +141,7 @@ button:hover {
 }
 
 .card .balance {
-    color: #e76f51;
+    color: #c08b2c;
     font-size: 22px;
     font-weight: bold;
     margin-top: 20px;
@@ -149,11 +154,11 @@ button:hover {
 }
 
 footer {
-    background-color: #16324f;
+    background-color: #1a1a1a;
     color: white;
     text-align: center;
     padding: 20px;
-    margin-top: 30px;
+    margin-top: auto;
 }
 
 @media (max-width: 600px) {
@@ -190,7 +195,7 @@ footer {
 }
 
 .form-card h2 {
-    color: #16324f;
+    color: #1a1a1a;
     margin-bottom: 20px;
     text-align: center;
 }
@@ -203,7 +208,7 @@ footer {
     display: block;
     margin-bottom: 6px;
     font-weight: bold;
-    color: #16324f;
+    color: #1a1a1a;
 }
 
 .input-group input {
@@ -216,7 +221,7 @@ footer {
 
 .input-group input:focus {
     outline: none;
-    border-color: #457b9d;
+    border-color: #e9c46a;
 }
 
 .input-group .error {
@@ -238,7 +243,7 @@ footer {
 }
 
 .switch a {
-    color: #457b9d;
+    color: #3a3a3a;
     font-weight: bold;
 }
 
@@ -265,7 +270,7 @@ footer {
 }
 
 .dark {
-    background-color: #16324f;
+    background-color: #1a1a1a;
     color: white;
 }
 
@@ -277,25 +282,29 @@ table {
     width: 100%;
     max-width: 1100px;
     margin: 30px auto;
-    border-collapse: collapse;
     background-color: white;
     color: #333;
     text-align: left;
+    border: 1px solid #e5e5e5;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
+    border-spacing: 0;
+    border-radius: 10px;
+    overflow: hidden;
 }
 
 th {
-    padding: 11px;
-    color: #16324f;
-    border-bottom: 1px solid #e5e5e5;
+    padding: 15px;
+    background-color: #1a1a1a;
+    color: #e9c46a;
 }
 
 td {
-    padding: 11px;
+    padding: 15px;
     border-bottom: 1px solid #e5e5e5;
 }
 
-td button {
-    margin: 4px;
+tr:hover td {
+    background-color: #f7f5ef;
 }
 
 .spinner {
@@ -303,7 +312,7 @@ td button {
     height: 40px;
     margin: 20px auto;
     border: 4px solid #e5e5e5;
-    border-top: 4px solid #16324f;
+    border-top: 4px solid #1a1a1a;
     border-radius: 50%;
     grid-column: 1 / -1;
     animation: rotate 1s linear infinite;
@@ -339,4 +348,50 @@ td button {
     .spinner {
         animation: none;
     }
+}
+
+.navbar a.active {
+    color: #e9c46a;
+}
+
+.status {
+    padding: 4px 10px;
+    border-radius: 10px;
+    font-size: 13px;
+    background-color: #e5e5e5;
+}
+
+.status.pending,
+.status.available {
+    background-color: #f0d48a;
+}
+
+.status.accepted,
+.status.paid,
+.status.approved,
+.status.active,
+.status.success {
+    background-color: #2d6a4f;
+    color: white;
+}
+
+.status.declined,
+.status.cancelled,
+.status.rejected,
+.status.failure {
+    background-color: #d62828;
+    color: white;
+}
+
+td button {
+    margin: 4px;
+}
+
+.content-section h2::after {
+    content: "";
+    display: block;
+    width: 60px;
+    height: 3px;
+    margin: 10px auto 0;
+    background-color: #e9c46a;
 }

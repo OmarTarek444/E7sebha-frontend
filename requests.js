@@ -52,8 +52,8 @@ async function loadRequests() {
         }
 
         requestsMsg.textContent = "";
-        owedText.textContent = "Owed to me: " + data.owed_to_me + " EGP";
-        oweText.textContent = "I owe: " + data.i_owe + " EGP";
+        owedText.textContent = "Owed to me: " + Number(data.owed_to_me).toFixed(2) + " EGP";
+        oweText.textContent = "I owe: " + Number(data.i_owe).toFixed(2) + " EGP";
         requestsList.innerHTML = "";
         paySelect.innerHTML = "";
         if (data.requests.length === 0) {
@@ -67,10 +67,10 @@ async function loadRequests() {
         <td>${esc(request.from_name)}</td>
         <td>${esc(request.to_name)}</td>
         <td>${esc(request.reason)}</td>
-        <td>${esc(request.amount)} EGP</td>
-        <td>${esc(request.remaining)} EGP</td>
+        <td>${Number(request.amount).toFixed(2)} EGP</td>
+        <td>${Number(request.remaining).toFixed(2)} EGP</td>
         <td>${esc(request.due_date)}</td>
-        <td>${esc(request.status)}</td>
+        <td><span class="status ${esc(request.status)}">${esc(request.status)}</span></td>
       `;
             requestsList.appendChild(row);
 
@@ -85,7 +85,7 @@ async function loadRequests() {
             if (request.status === "accepted" && request.to_user_id === myId) {
                 const option = document.createElement("option");
                 option.value = request.id;
-                option.textContent = request.from_name + " - " + request.reason + " (" + request.remaining + " EGP left)";
+                option.textContent = request.from_name + " - " + request.reason + " (" + Number(request.remaining).toFixed(2) + " EGP left)";
                 paySelect.appendChild(option);
             }
         });

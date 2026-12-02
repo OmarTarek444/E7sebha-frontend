@@ -3,6 +3,8 @@ const roleText = document.getElementById("roleText");
 const logoutBtn = document.getElementById("logoutBtn");
 const accountsList = document.getElementById("accountsList");
 const totalText = document.getElementById("totalText");
+const owedText = document.getElementById("owedText");
+const oweText = document.getElementById("oweText");
 const accountForm = document.getElementById("accountForm");
 const themeBtn = document.getElementById("themeBtn");
 let theme = "light";
@@ -67,8 +69,8 @@ async function loadAccounts() {
       card.innerHTML = `
         <h3>${esc(account.name)}</h3>
         <p>Type: ${esc(account.type)}</p>
-        <p>Opening balance: ${esc(account.opening_balance)} EGP</p>
-        <p class="balance">${esc(account.balance)} EGP</p>
+        <p>Opening balance: ${Number(account.opening_balance).toFixed(2)} EGP</p>
+        <p class="balance">${Number(account.balance).toFixed(2)} EGP</p>
       `;
       accountsList.appendChild(card);
     });
@@ -91,9 +93,30 @@ async function loadTotal() {
     }
 
     const data = await res.json();
-    totalText.textContent = "Total spent: " + data.total_expenses + " EGP";
+    totalText.textContent = Number(data.total_expenses).toFixed(2) + " EGP";
   } catch (err) {
     totalText.textContent = "";
+  }
+}
+
+async function loadOwed() {
+  try {
+    const res = await fetch(`${API}/api/v1/money-requests`, {
+      method: "GET",
+      credentials: "include"
+    });
+
+    if (res.status === 401) {
+      window.location.href = "login.html";
+      return;
+    }
+
+    const data = await res.json();
+    owedText.textContent = Number(data.owed_to_me).toFixed(2) + " EGP";
+    oweText.textContent = Number(data.i_owe).toFixed(2) + " EGP";
+  } catch (err) {
+    owedText.textContent = "";
+    oweText.textContent = "";
   }
 }
 
@@ -168,3 +191,4 @@ logoutBtn.addEventListener("click", async () => {
 loadUser();
 loadAccounts();
 loadTotal();
+loadOwed();

@@ -179,7 +179,7 @@ async function loadTransactions() {
         <td>${esc(transaction.transaction_date)}</td>
         <td>${esc(transaction.description)}</td>
         <td>${esc(transaction.type)}</td>
-        <td>${esc(transaction.amount)} EGP</td>
+        <td>${Number(transaction.amount).toFixed(2)} EGP</td>
       `;
             transactionsList.appendChild(row);
             const deleteCell = document.createElement("td");
