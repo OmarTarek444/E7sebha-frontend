@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>E7sebha - Marketplace</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <nav class="navbar">
+        <h2>E7<span>sebha</span></h2>
+        <div class="nav-links">
+            <a href="home.html">Dashboard</a>
+            <a href="transactions.html">Transactions</a>
+            <a href="goals.html">Savings Goals</a>
+            <a href="requests.html">Money Requests</a>
+            <a href="marketplace.html">Marketplace</a>
+            <a href="profile.html">Profile</a>
+        </div>
+    </nav>
+
+    <section class="content-section">
+        <h2>Marketplace</h2>
+        <p class="section-description">Items for sale, paid monthly with an installment plan</p>
+        <a href="seller.html" class="hero-btn">Sell an item</a>
+        <div id="listingsList" class="cards-container"></div>
+    </section>
+
+    <section class="content-section">
+        <h2>Buy an Item</h2>
+        <form id="buyForm" class="form-card" novalidate>
+            <div class="input-group">
+                <label for="buyListing">Item</label>
+                <select id="buyListing"></select>
+            </div>
+
+            <div class="input-group">
+                <label for="buyPlan">Payment plan</label>
+                <select id="buyPlan"></select>
+            </div>
+
+            <div class="input-group">
+                <label for="buyAccount">Pay from</label>
+                <select id="buyAccount"></select>
+            </div>
+
+            <button type="submit">Buy</button>
+            <p id="buyMsg"></p>
+            <p class="error" id="buyErr"></p>
+        </form>
+    </section>
+
+    <section class="content-section">
+        <h2>My Purchases</h2>
+        <p id="purchasesMsg"></p>
+        <table>
+            <thead>
+                <tr>
+                    <th>Item</th>
+                    <th>Seller</th>
+                    <th>Plan</th>
+                    <th>Monthly</th>
+                    <th>Paid</th>
+                    <th>Remaining</th>
+                    <th>Payments left</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody id="purchasesList"></tbody>
+        </table>
+
+        <form id="installmentForm" class="form-card" novalidate>
+            <div class="input-group">
+                <label for="installmentPurchase">Purchase</label>
+                <select id="installmentPurchase"></select>
+            </div>
+
+            <div class="input-group">
+                <label for="installmentDate">Date</label>
+                <input type="date" id="installmentDate" required />
+                <span class="error" id="installmentDateErr"></span>
+            </div>
+
+            <button type="submit">Pay Next Installment</button>
+            <p class="error" id="installmentErr"></p>
+        </form>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 E7sebha. All rights reserved.</p>
+    </footer>
+    <script src="config.js"></script>
+    <script src="marketplace.js"></script>
+</body>
+
+</html>
