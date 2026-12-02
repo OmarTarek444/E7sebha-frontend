@@ -36,7 +36,7 @@ async function loadUser() {
 }
 
 async function loadAccounts() {
-  accountsList.innerHTML = '<p class="placeholder">Loading accounts...</p>';
+  accountsList.innerHTML = '<div class="spinner"></div>';
   try {
     const res = await fetch(`${API}/api/v1/accounts`, {
       method: "GET",
