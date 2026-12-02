@@ -18,7 +18,7 @@ async function loadUser() {
     });
 
     if (res.status === 401) {
-      window.location.href = "login.html";
+      window.location.href = "../auth/login.html";
       return;
     }
 
@@ -46,7 +46,7 @@ async function loadAccounts() {
     });
 
     if (res.status === 401) {
-      window.location.href = "login.html";
+      window.location.href = "../auth/login.html";
       return;
     }
 
@@ -88,7 +88,7 @@ async function loadTotal() {
     });
 
     if (res.status === 401) {
-      window.location.href = "login.html";
+      window.location.href = "../auth/login.html";
       return;
     }
 
@@ -107,7 +107,7 @@ async function loadOwed() {
     });
 
     if (res.status === 401) {
-      window.location.href = "login.html";
+      window.location.href = "../auth/login.html";
       return;
     }
 
@@ -185,7 +185,7 @@ themeBtn.addEventListener("click", async () => {
 
 logoutBtn.addEventListener("click", async () => {
   await fetch(`${API}/api/v1/auth/logout`, { method: "POST", credentials: "include" });
-  window.location.href = "login.html";
+  window.location.href = "../auth/login.html";
 });
 
 loadUser();

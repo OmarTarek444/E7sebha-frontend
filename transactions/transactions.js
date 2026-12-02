@@ -13,7 +13,7 @@ async function loadAccountOptions() {
         });
 
         if (res.status === 401) {
-            window.location.href = "login.html";
+            window.location.href = "../auth/login.html";
             return;
         }
 
@@ -135,7 +135,7 @@ async function loadTheme() {
         });
 
         if (res.status === 401) {
-            window.location.href = "login.html";
+            window.location.href = "../auth/login.html";
             return;
         }
 
@@ -157,7 +157,7 @@ async function loadTransactions() {
         });
 
         if (res.status === 401) {
-            window.location.href = "login.html";
+            window.location.href = "../auth/login.html";
             return;
         }
 

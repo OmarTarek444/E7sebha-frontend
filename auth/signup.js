@@ -39,7 +39,7 @@ document.getElementById("signupForm").addEventListener("submit", async (e) => {
     const data = await res.json().catch(() => ({}));
 
     if (res.ok) {
-      window.location.href = "login.html";
+      window.location.href = "../auth/login.html";
     } else {
       passErr.innerText = data.error || "Signup failed";
     }
