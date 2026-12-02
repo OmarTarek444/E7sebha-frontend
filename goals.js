@@ -25,7 +25,7 @@ async function loadTheme() {
 }
 
 async function loadGoals() {
-  goalsList.innerHTML = '<p class="placeholder">Loading goals...</p>';
+  goalsList.innerHTML = '<div class="spinner"></div>';
   try {
     const res = await fetch(`${API}/api/v1/savings-goals`, {
       method: "GET",

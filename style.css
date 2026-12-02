@@ -88,10 +88,12 @@ button {
     border-radius: 5px;
     cursor: pointer;
     font-size: 15px;
+    transition: transform 0.3s ease;
 }
 
 button:hover {
     background-color: #457b9d;
+    transform: scale(1.05);
 }
 
 .cards-container {
@@ -294,4 +296,47 @@ td {
 
 td button {
     margin: 4px;
+}
+
+.spinner {
+    width: 40px;
+    height: 40px;
+    margin: 20px auto;
+    border: 4px solid #e5e5e5;
+    border-top: 4px solid #16324f;
+    border-radius: 50%;
+    grid-column: 1 / -1;
+    animation: rotate 1s linear infinite;
+}
+
+@keyframes rotate {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    button {
+        transition: none;
+    }
+
+    button:hover {
+        transform: none;
+    }
+
+    .card {
+        transition: none;
+    }
+
+    .card:hover {
+        transform: none;
+    }
+
+    .spinner {
+        animation: none;
+    }
 }

@@ -35,7 +35,7 @@ async function loadMe() {
 }
 
 async function loadListings() {
-    listingsList.innerHTML = '<p class="placeholder">Loading items...</p>';
+    listingsList.innerHTML = '<div class="spinner"></div>';
     try {
         const res = await fetch(`${API}/api/v1/listings`, {
             method: "GET",
