@@ -1,6 +1,15 @@
 const listingsList = document.getElementById("listingsList");
 let myId = 0;
 let myRole = "";
+let listings = [];
+const buyForm = document.getElementById("buyForm");
+const buyListingSelect = document.getElementById("buyListing");
+const buyPlanSelect = document.getElementById("buyPlan");
+const buyAccountSelect = document.getElementById("buyAccount");
+const purchasesList = document.getElementById("purchasesList");
+const purchasesMsg = document.getElementById("purchasesMsg");
+const installmentForm = document.getElementById("installmentForm");
+const installmentSelect = document.getElementById("installmentPurchase");
 
 async function loadMe() {
     try {
@@ -43,7 +52,9 @@ async function loadListings() {
         if (!res.ok) {
             throw new Error(data.error || "Failed to load");
         }
-
+        listings = data;
+        buyListingSelect.innerHTML = "";
+        buyPlanSelect.innerHTML = "";
         if (data.length === 0) {
             listingsList.innerHTML = '<p class="placeholder">No items for sale yet.</p>';
             return;
@@ -74,7 +85,15 @@ async function loadListings() {
                 removeBtn.addEventListener("click", () => removeListing(listing.id));
                 card.appendChild(removeBtn);
             }
+
+            if (listing.seller_id !== myId) {
+                const option = document.createElement("option");
+                option.value = listing.id;
+                option.textContent = listing.title + " - " + listing.price + " EGP";
+                buyListingSelect.appendChild(option);
+            }
         });
+        fillPlans();
     } catch (error) {
         const msg = error instanceof TypeError ? "Cannot connect to server. Is the backend running?" : error.message;
         listingsList.innerHTML = `<p class="error">${esc(msg)}</p>`;
@@ -101,9 +120,178 @@ async function removeListing(id) {
     }
 }
 
+function fillPlans() {
+    buyPlanSelect.innerHTML = "";
+    listings.forEach(listing => {
+        if (listing.id === Number(buyListingSelect.value)) {
+            listing.plans.forEach(plan => {
+                const option = document.createElement("option");
+                option.value = plan.id;
+                option.textContent = plan.name + " (" + plan.months + " months)";
+                buyPlanSelect.appendChild(option);
+            });
+        }
+    });
+}
+
+buyListingSelect.addEventListener("change", fillPlans);
+
+async function loadAccountOptions() {
+    try {
+        const res = await fetch(`${API}/api/v1/accounts`, {
+            method: "GET",
+            credentials: "include"
+        });
+
+        const data = await res.json();
+
+        data.forEach(account => {
+            const option = document.createElement("option");
+            option.value = account.id;
+            option.textContent = account.name;
+            buyAccountSelect.appendChild(option);
+        });
+    } catch (err) {
+        console.error(err);
+    }
+}
+
+buyForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    const buyMsg = document.getElementById("buyMsg");
+    const buyErr = document.getElementById("buyErr");
+    buyMsg.textContent = "";
+
+    if (buyListingSelect.value === "") {
+        buyErr.innerText = "There is nothing to buy";
+        return;
+    } else buyErr.innerText = "";
+
+    try {
+        const res = await fetch(`${API}/api/v1/purchases`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            credentials: "include",
+            body: JSON.stringify({
+                listing_id: Number(buyListingSelect.value),
+                plan_id: Number(buyPlanSelect.value),
+                account_id: Number(buyAccountSelect.value)
+            })
+        });
+
+        const data = await res.json().catch(() => ({}));
+
+        if (res.ok) {
+            buyMsg.textContent = "Bought! Pay it monthly from My Purchases below.";
+            loadListings();
+            loadPurchases();
+        } else {
+            buyErr.innerText = data.error || "Could not buy item";
+        }
+    } catch (err) {
+        console.error(err);
+        buyErr.innerText = "Could not connect to server. Is the backend running?";
+    }
+});
+
+async function loadPurchases() {
+    purchasesMsg.textContent = "Loading purchases...";
+    try {
+        const res = await fetch(`${API}/api/v1/purchases`, {
+            method: "GET",
+            credentials: "include"
+        });
+
+        const data = await res.json();
+
+        if (!res.ok) {
+            throw new Error(data.error || "Failed to load");
+        }
+
+        purchasesMsg.textContent = "";
+        purchasesList.innerHTML = "";
+        installmentSelect.innerHTML = "";
+
+        if (data.length === 0) {
+            purchasesMsg.textContent = "No purchases yet.";
+            return;
+        }
+
+        data.forEach(purchase => {
+            const row = document.createElement("tr");
+            row.innerHTML = `
+        <td>${esc(purchase.title)}</td>
+        <td>${esc(purchase.seller_name)}</td>
+        <td>${esc(purchase.plan_name)}</td>
+        <td>${esc(purchase.monthly_amount)} EGP</td>
+        <td>${esc(purchase.paid)} EGP</td>
+        <td>${esc(purchase.remaining)} EGP</td>
+        <td>${esc(purchase.payments_left)}</td>
+        <td>${esc(purchase.status)}</td>
+      `;
+            purchasesList.appendChild(row);
+
+            if (purchase.payments_left > 0) {
+                const option = document.createElement("option");
+                option.value = purchase.id;
+                option.textContent = purchase.title + " (" + purchase.remaining + " EGP left)";
+                installmentSelect.appendChild(option);
+            }
+        });
+    } catch (error) {
+        const msg = error instanceof TypeError ? "Cannot connect to server. Is the backend running?" : error.message;
+        purchasesMsg.textContent = msg;
+    }
+}
+
+installmentForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    const purchaseId = installmentSelect.value;
+    const paymentDate = document.getElementById("installmentDate").value;
+    const dateErr = document.getElementById("installmentDateErr");
+    const installmentErr = document.getElementById("installmentErr");
+    let valid = true;
+
+    if (purchaseId === "") {
+        installmentErr.innerText = "You have nothing to pay";
+        valid = false;
+    } else installmentErr.innerText = "";
+
+    if (paymentDate === "") {
+        dateErr.innerText = "Date is required";
+        valid = false;
+    } else dateErr.innerText = "";
+
+    if (!valid) return;
+
+    try {
+        const res = await fetch(`${API}/api/v1/purchases/${purchaseId}/payments`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            credentials: "include",
+            body: JSON.stringify({ payment_date: paymentDate })
+        });
+
+        const data = await res.json().catch(() => ({}));
+
+        if (res.ok) {
+            loadPurchases();
+        } else {
+            installmentErr.innerText = data.error || "Could not pay";
+        }
+    } catch (err) {
+        console.error(err);
+        installmentErr.innerText = "Could not connect to server. Is the backend running?";
+    }
+});
+
 async function loadPage() {
     await loadMe();
     loadListings();
+    loadAccountOptions();
+    loadPurchases();
 }
 
 loadPage();
