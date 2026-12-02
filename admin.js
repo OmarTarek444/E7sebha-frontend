@@ -141,7 +141,7 @@ async function loadLogs() {
         <td>${esc(log.created_at)}</td>
         <td>${esc(log.email)}</td>
         <td>${esc(log.event)}</td>
-        <td>${esc(log.status)}</td>
+        <td><span class="status ${esc(log.status)}">${esc(log.status)}</span></td>
         <td>${esc(log.ip_address)}</td>
       `;
             logsList.appendChild(row);
@@ -206,7 +206,7 @@ async function loadSellerRequests() {
         <td>${esc(request.name)}</td>
         <td>${esc(request.email)}</td>
         <td>${esc(request.role)}</td>
-        <td>${esc(request.status)}</td>
+        <td><span class="status ${esc(request.status)}">${esc(request.status)}</span></td>
       `;
             sellerList.appendChild(row);
 
@@ -249,7 +249,7 @@ async function loadPlans() {
             row.innerHTML = `
         <td>${esc(plan.name)}</td>
         <td>${esc(plan.months)}</td>
-        <td>${esc(plan.status)}</td>
+        <td><span class="status ${esc(plan.status)}">${esc(plan.status)}</span></td>
       `;
             plansList.appendChild(row);
 

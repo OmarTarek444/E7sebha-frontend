@@ -75,7 +75,7 @@ async function loadListings() {
         <p>Seller: ${esc(listing.seller_name)}</p>
         <p>${esc(listing.description)}</p>
         <p>Plans: ${esc(plansText)}</p>
-        <p class="balance">${esc(listing.price)} EGP</p>
+        <p class="balance">${Number(listing.price).toFixed(2)} EGP</p>
       `;
             listingsList.appendChild(card);
 
@@ -89,7 +89,7 @@ async function loadListings() {
             if (listing.seller_id !== myId) {
                 const option = document.createElement("option");
                 option.value = listing.id;
-                option.textContent = listing.title + " - " + listing.price + " EGP";
+                option.textContent = listing.title + " - " + Number(listing.price).toFixed(2) + " EGP";
                 buyListingSelect.appendChild(option);
             }
         });
@@ -224,18 +224,18 @@ async function loadPurchases() {
         <td>${esc(purchase.title)}</td>
         <td>${esc(purchase.seller_name)}</td>
         <td>${esc(purchase.plan_name)}</td>
-        <td>${esc(purchase.monthly_amount)} EGP</td>
-        <td>${esc(purchase.paid)} EGP</td>
-        <td>${esc(purchase.remaining)} EGP</td>
+        <td>${Number(purchase.monthly_amount).toFixed(2)} EGP</td>
+        <td>${Number(purchase.paid).toFixed(2)} EGP</td>
+        <td>${Number(purchase.remaining).toFixed(2)} EGP</td>
         <td>${esc(purchase.payments_left)}</td>
-        <td>${esc(purchase.status)}</td>
+        <td><span class="status ${esc(purchase.status)}">${esc(purchase.status)}</span></td>
       `;
             purchasesList.appendChild(row);
 
             if (purchase.payments_left > 0) {
                 const option = document.createElement("option");
                 option.value = purchase.id;
-                option.textContent = purchase.title + " (" + purchase.remaining + " EGP left)";
+                option.textContent = purchase.title + " (" + Number(purchase.remaining).toFixed(2) + " EGP left)";
                 installmentSelect.appendChild(option);
             }
         });

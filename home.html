@@ -12,7 +12,7 @@
   <nav class="navbar">
     <h2>E7<span>sebha</span></h2>
     <div class="nav-links">
-      <a href="home.html">Dashboard</a>
+      <a href="home.html" class="active">Dashboard</a>
       <a href="transactions.html">Transactions</a>
       <a href="goals.html">Savings Goals</a>
       <a href="requests.html">Money Requests</a>
@@ -24,12 +24,28 @@
   <header class="hero">
     <h1 id="welcomeText">Loading...</h1>
     <p id="roleText"></p>
-    <p id="totalText"></p>
     <button id="logoutBtn">Logout</button>
     <button id="themeBtn">Change theme</button>
     <a href="admin.html" id="adminLink" class="hero-btn" style="display:none">Admin Panel</a>
 
   </header>
+
+  <section class="content-section">
+    <div class="cards-container">
+      <div class="card">
+        <h3>Total spent</h3>
+        <p class="balance" id="totalText"></p>
+      </div>
+      <div class="card">
+        <h3>Owed to me</h3>
+        <p class="balance" id="owedText"></p>
+      </div>
+      <div class="card">
+        <h3>I owe</h3>
+        <p class="balance" id="oweText"></p>
+      </div>
+    </div>
+  </section>
 
   <section class="content-section">
     <h2>My Accounts</h2>

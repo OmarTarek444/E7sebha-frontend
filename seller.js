@@ -232,8 +232,8 @@ async function loadMyListings() {
             const row = document.createElement("tr");
             row.innerHTML = `
         <td>${esc(listing.title)}</td>
-        <td>${esc(listing.price)} EGP</td>
-        <td>${esc(listing.status)}</td>
+        <td>${Number(listing.price).toFixed(2)} EGP</td>
+        <td><span class="status ${esc(listing.status)}">${esc(listing.status)}</span></td>
       `;
             myListingsList.appendChild(row);
 
@@ -300,10 +300,10 @@ async function loadSales() {
         <td>${esc(sale.title)}</td>
         <td>${esc(sale.buyer_name)}</td>
         <td>${esc(sale.plan_name)}</td>
-        <td>${esc(sale.paid)} EGP</td>
-        <td>${esc(sale.remaining)} EGP</td>
+        <td>${Number(sale.paid).toFixed(2)} EGP</td>
+        <td>${Number(sale.remaining).toFixed(2)} EGP</td>
         <td>${esc(sale.payments_left)}</td>
-        <td>${esc(sale.status)}</td>
+        <td><span class="status ${esc(sale.status)}">${esc(sale.status)}</span></td>
       `;
             salesList.appendChild(row);
         });

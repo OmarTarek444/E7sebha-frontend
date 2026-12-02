@@ -52,7 +52,7 @@ async function loadGoals() {
     }
 
     data.forEach(goal => {
-      let status = esc(goal.remaining) + " EGP left";
+      let status = Number(goal.remaining).toFixed(2) + " EGP left";
       if (goal.is_reached) {
         status = "Goal reached";
       }
@@ -61,8 +61,8 @@ async function loadGoals() {
       card.className = "card";
       card.innerHTML = `
         <h3>${esc(goal.name)}</h3>
-        <p>Target: ${esc(goal.target_amount)} EGP</p>
-        <p>Saved: ${esc(goal.saved)} EGP</p>
+        <p>Target: ${Number(goal.target_amount).toFixed(2)} EGP</p>
+        <p>Saved: ${Number(goal.saved).toFixed(2)} EGP</p>
         <p class="balance">${status}</p>
       `;
       goalsList.appendChild(card);
