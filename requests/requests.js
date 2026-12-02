@@ -18,7 +18,7 @@ async function loadMe() {
         });
 
         if (res.status === 401) {
-            window.location.href = "login.html";
+            window.location.href = "../auth/login.html";
             return;
         }
 
@@ -41,7 +41,7 @@ async function loadRequests() {
         });
 
         if (res.status === 401) {
-            window.location.href = "login.html";
+            window.location.href = "../auth/login.html";
             return;
         }
 

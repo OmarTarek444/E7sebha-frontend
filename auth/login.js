@@ -32,7 +32,7 @@ document.getElementById("loginForm").addEventListener("submit", async (e) => {
     const data = await res.json().catch(() => ({}));
 
     if (res.ok) {
-      window.location.href = "home.html";
+      window.location.href = "../dashboard/home.html";
     } else {
       passErr.innerText = data.error || "Login failed";
     }

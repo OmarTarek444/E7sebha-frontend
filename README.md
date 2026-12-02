@@ -8,6 +8,6 @@ The backend is here and is needed for the website to work: https://github.com/Om
 
 1. Start the backend first
 2. Open this folder in VS Code and click Go Live
-3. Go to http://127.0.0.1:5500/login.html
+3. Go to http://127.0.0.1:5500/auth/login.html
 
 It has to be 127.0.0.1 on port 5500, otherwise the backend will block the requests.
