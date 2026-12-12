@@ -42,6 +42,7 @@ body {
     color: white;
     text-align: center;
     padding: 90px 20px;
+    position: relative;
 }
 
 .hero h1 {
@@ -394,4 +395,24 @@ td button {
     height: 3px;
     margin: 10px auto 0;
     background-color: #e9c46a;
+}
+
+.countdown-card {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    padding: 15px 25px;
+    text-align: center;
+    border-top-color: #2e7d32;
+}
+
+.countdown-card h3 {
+    font-size: 16px;
+    margin-bottom: 5px;
+}
+
+.card .countdown {
+    color: #2e7d32;
+    font-size: 22px;
+    margin: 0;
 }

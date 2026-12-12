@@ -9,6 +9,7 @@ const accountForm = document.getElementById("accountForm");
 const themeBtn = document.getElementById("themeBtn");
 let theme = "light";
 const adminLink = document.getElementById("adminLink");
+const countdownText = document.getElementById("countdownText");
 
 async function loadUser() {
   try {
@@ -188,7 +189,35 @@ logoutBtn.addEventListener("click", async () => {
   window.location.href = "../auth/login.html";
 });
 
+async function loadCountdown() {
+  try {
+    const res = await fetch(`${API}/api/v1/countdown`, {
+      method: "GET",
+      credentials: "include"
+    });
+
+    if (res.status === 401) {
+      window.location.href = "../auth/login.html";
+      return;
+    }
+
+    const data = await res.json();
+
+    if (data.released) {
+      countdownText.innerText = "Out now in theaters!";
+      return;
+    }
+
+    countdownText.innerText = data.days + "d " + data.hours + "h " + data.minutes + "m " + data.seconds + "s";
+  } catch (err) {
+    console.error(err);
+    countdownText.innerText = "Could not connect to server. Is the backend running?";
+  }
+}
+
 loadUser();
 loadAccounts();
 loadTotal();
 loadOwed();
+loadCountdown();
+setInterval(loadCountdown, 1000);
